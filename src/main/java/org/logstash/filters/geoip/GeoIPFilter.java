@@ -391,6 +391,12 @@ public class GeoIPFilter implements Closeable {
             geoData.put(Field.CONTINENT_NAME, continentName);
           }
           break;
+        case NETWORK:
+          Network network = response.getTraits().getNetwork();
+          if (network != null) {
+            geoData.put(Field.NETWORK, network.toString());
+          }
+          break;
       }
     }
 

@@ -47,7 +47,8 @@ class DatabaseTest {
                 Field.TIMEZONE,
                 Field.LOCATION,
                 Field.LATITUDE,
-                Field.LONGITUDE
+                Field.LONGITUDE,
+                Field.NETWORK
         );
 
         assertEquals(expectedFields, Database.CITY.getDefaultFields());
@@ -59,7 +60,8 @@ class DatabaseTest {
                 Field.IP,
                 Field.COUNTRY_CODE2,
                 Field.COUNTRY_NAME,
-                Field.CONTINENT_NAME
+                Field.CONTINENT_NAME,
+                Field.NETWORK
         );
 
         assertEquals(expectedFields, Database.COUNTRY.getDefaultFields());
@@ -90,7 +92,8 @@ class DatabaseTest {
                 Field.AUTONOMOUS_SYSTEM_NUMBER,
                 Field.AUTONOMOUS_SYSTEM_ORGANIZATION,
                 Field.ISP,
-                Field.ORGANIZATION
+                Field.ORGANIZATION,
+                Field.NETWORK
         );
 
         assertEquals(expectedFields, Database.ISP.getDefaultFields());
@@ -104,7 +107,8 @@ class DatabaseTest {
                 Field.ANONYMOUS_VPN,
                 Field.ANONYMOUS,
                 Field.PUBLIC_PROXY,
-                Field.RESIDENTIAL_PROXY
+                Field.RESIDENTIAL_PROXY,
+                Field.NETWORK
         );
 
         assertEquals(expectedFields, Database.ANONYMOUS_IP.getDefaultFields());
