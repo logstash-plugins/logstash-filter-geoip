@@ -51,7 +51,8 @@ class GeoIPFilterTest {
                 Field.TIMEZONE,
                 Field.LOCATION,
                 Field.LATITUDE,
-                Field.LONGITUDE
+                Field.LONGITUDE,
+                Field.NETWORK
         );
 
         try (final GeoIPFilter filter = createFilter(MaxMindDatabases.GEOIP2_CITY, ecsEnabled, supportedFields)) {
@@ -74,6 +75,7 @@ class GeoIPFilterTest {
             assertEquals(createLocationMap(47.2513, -122.3149), getField(event, Field.LOCATION, ecsEnabled));
             assertEquals(47.2513, getField(event, Field.LATITUDE, ecsEnabled));
             assertEquals(-122.3149, getField(event, Field.LONGITUDE, ecsEnabled));
+            assertEquals("216.160.83.56/30", getField(event, Field.NETWORK, ecsEnabled));
 
             if (!ecsEnabled) {
                 assertEquals("US", getField(event, Field.COUNTRY_CODE3, false));
@@ -101,7 +103,8 @@ class GeoIPFilterTest {
                 Field.IP,
                 Field.COUNTRY_CODE2,
                 Field.COUNTRY_NAME,
-                Field.CONTINENT_NAME
+                Field.CONTINENT_NAME,
+                Field.NETWORK
         );
 
         try (final GeoIPFilter filter = createFilter(MaxMindDatabases.GEOIP2_COUNTRY, ecsEnabled, supportedFields)) {
@@ -113,6 +116,7 @@ class GeoIPFilterTest {
             assertEquals("ES", getField(event, Field.COUNTRY_CODE2, ecsEnabled));
             assertEquals("Spain", getField(event, Field.COUNTRY_NAME, ecsEnabled));
             assertEquals("Europe", getField(event, Field.CONTINENT_NAME, ecsEnabled));
+            assertEquals("2a02:d5c0:0:0:0:0:0:0/29", getField(event, Field.NETWORK, ecsEnabled));
         }
     }
 
@@ -124,7 +128,8 @@ class GeoIPFilterTest {
                 Field.AUTONOMOUS_SYSTEM_NUMBER,
                 Field.AUTONOMOUS_SYSTEM_ORGANIZATION,
                 Field.ISP,
-                Field.ORGANIZATION
+                Field.ORGANIZATION,
+                Field.NETWORK
         );
 
         try (final GeoIPFilter filter = createFilter(MaxMindDatabases.GEOIP2_ISP, ecsEnabled, supportedFields)) {
@@ -137,6 +142,7 @@ class GeoIPFilterTest {
             assertEquals("Telstra Pty Ltd", getField(event, Field.AUTONOMOUS_SYSTEM_ORGANIZATION, ecsEnabled));
             assertEquals("Telstra Internet", getField(event, Field.ISP, ecsEnabled));
             assertEquals("Telstra Internet", getField(event, Field.ORGANIZATION, ecsEnabled));
+            assertEquals("1.128.0.0/11", getField(event, Field.NETWORK, ecsEnabled));
         }
     }
 
@@ -165,13 +171,14 @@ class GeoIPFilterTest {
     @ParameterizedTest
     @ValueSource(booleans = {true, false})
     void handleEventWithGeoIp2DomainDatabaseShouldProperlyCreateEvent(boolean ecsEnabled) {
-        final List<Field> supportedFields = Arrays.asList(Field.DOMAIN);
+        final List<Field> supportedFields = Arrays.asList(Field.DOMAIN, Field.NETWORK);
         try (final GeoIPFilter filter = createFilter(MaxMindDatabases.GEOIP2_DOMAIN, ecsEnabled, supportedFields)) {
             final RubyEvent rubyEvent = createRubyEvent("1.2.0.1");
             assertTrue(filter.handleEvent(rubyEvent));
 
             final Event event = rubyEvent.getEvent();
             assertEquals("maxmind.com", getField(event, Field.DOMAIN, ecsEnabled));
+            assertEquals("1.2.0.0/16", getField(event, Field.NETWORK, ecsEnabled));
         }
     }
 
@@ -235,7 +242,8 @@ class GeoIPFilterTest {
                 Field.ANONYMOUS_VPN,
                 Field.ANONYMOUS,
                 Field.PUBLIC_PROXY,
-                Field.RESIDENTIAL_PROXY
+                Field.RESIDENTIAL_PROXY,
+                Field.NETWORK
         );
 
         try (final GeoIPFilter filter = createFilter(MaxMindDatabases.GEOIP2_ANONYMOUS_IP, ecsEnabled, supportedFields)) {
@@ -250,6 +258,7 @@ class GeoIPFilterTest {
             assertEquals(true, getField(event, Field.ANONYMOUS, ecsEnabled));
             assertEquals(true, getField(event, Field.PUBLIC_PROXY, ecsEnabled));
             assertEquals(true, getField(event, Field.RESIDENTIAL_PROXY, ecsEnabled));
+            assertEquals("81.2.69.0/24", getField(event, Field.NETWORK, ecsEnabled));
         }
     }
 
