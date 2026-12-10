@@ -1,3 +1,6 @@
+## 8.0.1
+  - Add missing network field in output (city, isp, anonymous) [#230](https://github.com/logstash-plugins/logstash-filter-geoip/pull/230)
+
 ## 8.0.0
   - Upgrade maxmind `geoip2` to 4.4.0 version [#238](https://github.com/logstash-plugins/logstash-filter-geoip/pull/238)
   - Dropped support for Logstash 7.x. Minimum supported version is now Logstash 8.0.0
