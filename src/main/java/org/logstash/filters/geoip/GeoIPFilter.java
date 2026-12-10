@@ -233,6 +233,12 @@ public class GeoIPFilter implements Closeable {
     return true;
   }
 
+  private void putNetwork(final Map<Field, Object> geoData, final Network network) {
+    if (network != null && desiredFields.contains(Field.NETWORK)) {
+      geoData.put(Field.NETWORK, network.toString());
+    }
+  }
+
   private Map<Field,Object> retrieveCityGeoData(InetAddress ipAddress) throws GeoIp2Exception, IOException {
     CityResponse response;
     try {
@@ -247,7 +253,6 @@ public class GeoIPFilter implements Closeable {
     Postal postal = response.getPostal();
     Subdivision subdivision = response.getMostSpecificSubdivision();
     Map<Field, Object> geoData = new EnumMap<>(Field.class);
-    Network network = response.getTraits().getNetwork();
 
     // if location is empty, there is no point populating geo data
     // and most likely all other fields are empty as well
@@ -346,14 +351,10 @@ public class GeoIPFilter implements Closeable {
             geoData.put(Field.LONGITUDE, lon);
           }
           break;
-        case NETWORK:
-          if (network != null) {
-            geoData.put(Field.NETWORK, network.toString());
-          }
-          break;
       }
     }
 
+    putNetwork(geoData, response.getTraits().getNetwork());
     return geoData;
   }
 
@@ -391,15 +392,10 @@ public class GeoIPFilter implements Closeable {
             geoData.put(Field.CONTINENT_NAME, continentName);
           }
           break;
-        case NETWORK:
-          Network network = response.getTraits().getNetwork();
-          if (network != null) {
-            geoData.put(Field.NETWORK, network.toString());
-          }
-          break;
       }
     }
 
+    putNetwork(geoData, response.getTraits().getNetwork());
     return geoData;
   }
 
@@ -410,7 +406,6 @@ public class GeoIPFilter implements Closeable {
     } catch (NullPointerException | DeserializationException e) {
       throw new GeoIp2InvalidCustomFieldException(e);
     }
-    Network network = response.getNetwork();
 
     Map<Field, Object> geoData = new EnumMap<>(Field.class);
     for (Field desiredField : this.desiredFields) {
@@ -442,14 +437,10 @@ public class GeoIPFilter implements Closeable {
             geoData.put(Field.ORGANIZATION, org);
           }
           break;
-        case NETWORK:
-          if (network != null) {
-            geoData.put(Field.NETWORK, network.toString());
-          }
-          break;
       }
     }
 
+    putNetwork(geoData, response.getNetwork());
     return geoData;
   }
 
@@ -460,7 +451,6 @@ public class GeoIPFilter implements Closeable {
     } catch (NullPointerException | DeserializationException e) {
       throw new GeoIp2InvalidCustomFieldException(e);
     }
-    Network network = response.getNetwork();
 
     Map<Field, Object> geoData = new EnumMap<>(Field.class);
     for (Field desiredField : this.desiredFields) {
@@ -480,14 +470,10 @@ public class GeoIPFilter implements Closeable {
             geoData.put(Field.AUTONOMOUS_SYSTEM_ORGANIZATION, aso);
           }
           break;
-        case NETWORK:
-          if (network != null) {
-            geoData.put(Field.NETWORK, network.toString());
-          }
-          break;
       }
     }
 
+    putNetwork(geoData, response.getNetwork());
     return geoData;
   }
 
@@ -508,6 +494,7 @@ public class GeoIPFilter implements Closeable {
       }
     }
 
+    putNetwork(geoData, response.getNetwork());
     return geoData;
   }
 
@@ -528,7 +515,6 @@ public class GeoIPFilter implements Closeable {
 
     Long asn = response.getTraits().getAutonomousSystemNumber();
     String organizationName = response.getTraits().getAutonomousSystemOrganization();
-    Network network = response.getTraits().getNetwork();
 
     boolean isHostingProvider = response.getTraits().isHostingProvider();
     boolean isTorExitNode = response.getTraits().isTorExitNode();
@@ -596,11 +582,6 @@ public class GeoIPFilter implements Closeable {
             geoData.put(desiredField, organizationName);
           }
           break;
-        case NETWORK:
-          if (network != null) {
-            geoData.put(desiredField, network.toString());
-          }
-          break;
         case HOSTING_PROVIDER:
           geoData.put(desiredField, isHostingProvider);
           break;
@@ -621,6 +602,7 @@ public class GeoIPFilter implements Closeable {
           break;
       }
     }
+    putNetwork(geoData, response.getTraits().getNetwork());
     return geoData;
   }
 
@@ -639,7 +621,6 @@ public class GeoIPFilter implements Closeable {
     boolean isAnonymous = response.isAnonymous();
     boolean isPublicProxy = response.isPublicProxy();
     boolean isResidentialProxy = response.isResidentialProxy();
-    Network network = response.getNetwork();
 
     for (Field desiredField : this.desiredFields) {
       switch (desiredField) {
@@ -664,13 +645,9 @@ public class GeoIPFilter implements Closeable {
         case RESIDENTIAL_PROXY:
           geoData.put(desiredField, isResidentialProxy);
           break;
-        case NETWORK:
-          if (network != null) {
-            geoData.put(Field.NETWORK, network.toString());
-          }
-          break;
       }
     }
+    putNetwork(geoData, response.getNetwork());
     return geoData;
   }
 
